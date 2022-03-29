@@ -1,0 +1,111 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.biit.drools.plugins</groupId>
+	<artifactId>kafka-drools-plugin</artifactId>
+	<packaging>jar</packaging>
+	<version>0.4.1-SNAPSHOT</version>
+	<name>Kafka Drools Plugin</name>
+	<description>Send Next Nest Action to Kafka For Drools Rules</description>
+
+	<parent>
+		<groupId>com.biit</groupId>
+		<artifactId>versions</artifactId>
+		<version>[0.1,0.2)</version>
+		<relativePath /> <!-- lookup parent from repository -->
+	</parent>
+
+	<properties>
+		<!-- Plugin definition -->
+		<plugin.id>kafka-drools</plugin.id>
+		<plugin.class>com.biit.drools.plugin.KafkaDroolsPlugin</plugin.class>
+		<plugin.version>${project.version}</plugin.version>
+		<plugin.provider>BiiT Solutions</plugin.provider>
+		<plugin.dependencies></plugin.dependencies>
+	</properties>
+
+	<scm>
+		<connection>scm:git:git.biit-solutions.com:BiiT/DroolsRulesLiferayKnowledgeBasePlugin.git</connection>
+		<developerConnection>scm:git:git.biit-solutions.com:BiiT/DroolsRulesLiferayKnowledgeBasePlugin.git</developerConnection>
+		<tag>drools-liferay-plugin</tag>
+	</scm>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.biit</groupId>
+			<artifactId>plugin-manager-core</artifactId>
+			<!-- PF4J: Mandatory not include in the final jar -->
+			<scope>provided</scope>
+		</dependency>
+		<!-- KafkaClient -->
+		<dependency>
+			<groupId>com.biit</groupId>
+			<artifactId>kafka-client</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.biit</groupId>
+			<artifactId>rest-generic-client</artifactId>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.biit</groupId>
+			<artifactId>event-structure</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.biit</groupId>
+			<artifactId>common-utils</artifactId>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>${maven-compiler-plugin.version}</version>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+				</configuration>
+			</plugin>
+			<!-- Include dependencies inside the JAR -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>${maven-assembly-plugin.version}</version>
+				<configuration>
+					<descriptorRefs>
+						<descriptorRef>jar-with-dependencies</descriptorRef>
+					</descriptorRefs>
+					<finalName>${plugin.id}-plugin</finalName>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+						</manifest>
+						<!-- PF4J: Mandatory to register the plugin. -->
+						<manifestEntries>
+							<Plugin-Id>${plugin.id}</Plugin-Id>
+							<Plugin-Version>${plugin.version}</Plugin-Version>
+							<Plugin-Provider>${plugin.provider}</Plugin-Provider>
+							<Plugin-Class>${plugin.class}</Plugin-Class>
+							<Plugin-Dependencies>${plugin.dependencies}</Plugin-Dependencies>
+						</manifestEntries>
+					</archive>
+				</configuration>
+				<executions>
+					<execution>
+						<id>make-assembly</id> <!-- this is used for inheritance merges -->
+						<phase>package</phase> <!-- bind to the packaging phase -->
+						<goals>
+							<goal>single</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
