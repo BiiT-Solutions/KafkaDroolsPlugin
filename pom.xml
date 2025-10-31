@@ -4,7 +4,7 @@
 	<groupId>com.biit-solutions.drools.plugins</groupId>
 	<artifactId>kafka-drools-plugin</artifactId>
 	<packaging>jar</packaging>
-	<version>0.4.1</version>
+	<version>0.4.2-SNAPSHOT</version>
 	<name>Kafka Drools Plugin</name>
 	<description>Send Next Nest Action to Kafka For Drools Rules</description>
 
@@ -54,7 +54,7 @@
 		<connection>scm:git:ssh://git@github.com/BiiT-Solutions/KafkaDroolsPlugin.git</connection>
 		<developerConnection>scm:git:ssh://git@github.com/BiiT-Solutions/KafkaDroolsPlugin.git</developerConnection>
 		<url>https://github.com/BiiT-Solutions/KafkaDroolsPlugin.git</url>
-		<tag>kafka-drools-plugin-0.4.1</tag>
+		<tag>drools-kafka-plugin</tag>
 	</scm>
 
 	<dependencies>
