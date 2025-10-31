@@ -3,7 +3,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>com.biit.drools.plugins</groupId>
+	<groupId>com.biit-solutions.drools.plugins</groupId>
 	<artifactId>kafka-drools-plugin</artifactId>
 	<packaging>jar</packaging>
 	<version>0.4.1-SNAPSHOT</version>
@@ -11,50 +11,77 @@
 	<description>Send Next Nest Action to Kafka For Drools Rules</description>
 
 	<parent>
-		<groupId>com.biit</groupId>
+		<groupId>com.biit-solutions</groupId>
 		<artifactId>versions</artifactId>
 		<version>[0.1,0.2)</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 
+	<licenses>
+		<license>
+			<name>GNU AGPL v3</name>
+			<url>https://www.gnu.org/licenses/agpl-3.0.html</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+
+	<organization>
+		<name>BiiT Sourcing Solutions S.L.</name>
+		<url>https://www.biit-solutions.com/</url>
+	</organization>
+
 	<properties>
 		<!-- Plugin definition -->
 		<plugin.id>kafka-drools</plugin.id>
-		<plugin.class>com.biit.drools.plugin.KafkaDroolsPlugin</plugin.class>
+		<plugin.class>com.biit-solutions.drools.plugin.KafkaDroolsPlugin</plugin.class>
 		<plugin.version>${project.version}</plugin.version>
 		<plugin.provider>BiiT Solutions</plugin.provider>
 		<plugin.dependencies></plugin.dependencies>
 	</properties>
 
+	<distributionManagement>
+		<repository>
+			<id>central</id>
+			<name>Maven Central</name>
+			<url>https://repo.maven.apache.org/maven2</url>
+		</repository>
+		<snapshotRepository>
+			<id>github</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/BiiT-Solutions/KafkaDroolsPlugin</url>
+		</snapshotRepository>
+	</distributionManagement>
+
 	<scm>
-		<connection>scm:git:git.biit-solutions.com:Java/DroolsRulesLiferayKnowledgeBasePlugin.git</connection>
-		<developerConnection>scm:git:git.biit-solutions.com:Java/DroolsRulesLiferayKnowledgeBasePlugin.git</developerConnection>
-		<tag>drools-liferay-plugin</tag>
+		<connection>scm:git:ssh://git@github.com/BiiT-Solutions/KafkaDroolsPlugin.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/BiiT-Solutions/KafkaDroolsPlugin.git</developerConnection>
+		<url>https://github.com/BiiT-Solutions/KafkaDroolsPlugin.git</url>
+		<tag>drools-kafka-plugin</tag>
 	</scm>
 
 	<dependencies>
 		<dependency>
-			<groupId>com.biit</groupId>
+			<groupId>com.biit-solutions.drools</groupId>
 			<artifactId>plugin-manager-core</artifactId>
 			<!-- PF4J: Mandatory not include in the final jar -->
 			<scope>provided</scope>
 		</dependency>
 		<!-- KafkaClient -->
 		<dependency>
-			<groupId>com.biit</groupId>
+			<groupId>com.biit-solutions.kafka</groupId>
 			<artifactId>kafka-client</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.biit</groupId>
+			<groupId>com.biit-solutions</groupId>
 			<artifactId>rest-generic-client</artifactId>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.biit</groupId>
+			<groupId>com.biit-solutions.kafka</groupId>
 			<artifactId>event-structure</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.biit</groupId>
+			<groupId>com.biit-solutions</groupId>
 			<artifactId>common-utils</artifactId>
 			<scope>provided</scope>
 		</dependency>
@@ -102,6 +129,31 @@
 						<goals>
 							<goal>single</goal>
 						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>license-maven-plugin</artifactId>
+				<version>${license-maven-plugin.version}</version>
+				<configuration>
+					<organizationName>BiiT Sourcing Solutions S.L.</organizationName>
+					<inceptionYear>2022</inceptionYear>
+					<licenseName>agpl_v3</licenseName>
+					<excludes>
+						<exclude>**/*.properties</exclude>
+						<exclude>**/*.xml</exclude>
+						<exclude>**/*.xhtml</exclude>
+						<exclude>**/*.json</exclude>
+					</excludes>
+				</configuration>
+				<executions>
+					<execution>
+						<id>first</id>
+						<goals>
+							<goal>update-file-header</goal>
+						</goals>
+						<phase>package</phase>
 					</execution>
 				</executions>
 			</plugin>
